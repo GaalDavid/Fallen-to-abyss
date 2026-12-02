@@ -5,7 +5,7 @@ class Collision:
         self.map = game_map
 
     def collision_detected(self, x, y):
-        player_rect = self.env.Rectangle(x+10, y+11, self.player.width, self.player.height)
+        player_rect = self.env.Rectangle(x, y, self.player.width, self.player.height)
 
         for layer in self.map.visible_layers:
             if getattr(layer, "name", "").lower() != "collision":
@@ -34,6 +34,7 @@ class Collision:
         if self.collision_detected(next_x, self.player.y):
             next_x = self.player.x
 
+        self.player.on_ground = False
         if self.collision_detected(next_x, next_y):
             if next_y > self.player.y:
                 self.player.on_ground = True
@@ -41,6 +42,9 @@ class Collision:
             elif next_y < self.player.y:
                 self.player.velocity_y = max(self.player.velocity_y, 0)
             next_y = self.player.y
+        elif next_y >= self.player.y and self.collision_detected(next_x, next_y + 1):
+            self.player.on_ground = True
+            self.player.velocity_y = 0
 
         self.player.x = next_x
         self.player.y = next_y

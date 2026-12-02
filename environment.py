@@ -47,12 +47,10 @@ class Environment:
         pygame.display.set_caption("Fallen to abyss") #Game_name_on the window
 
         #asset defenition
-        asset_dir = Path(__file__).resolve().parent / "assets"
-        self.mappath = asset_dir / "maps" / "map.tmx"
-        self.map = load_pygame(str(self.mappath))
-        #mappath = Path(__file__).parent / "assets" / "maps" / "map.tmx"
-        self.map = load_pygame(str(self.mappath)) #load map with pygame tile surfaces
-        self.player_image = pygame.image.load(Path(__file__).parent / "assets" / "textures" / "player" / "ShadeSidev3.png").convert_alpha() #load player sprite
+
+        mappath = Path(__file__).parent / "assets" / "maps" / "map.tmx"
+        self.map = load_pygame(mappath) #load map with pygame tile surfaces
+        self.player_image = pygame.image.load(Path(__file__).parent / "assets" / "textures" / "player" / "Shadev2.png").convert_alpha() #load player sprite
         #self.collision_layer = self.map.get_layer_by_name("collision") #get collision layer
 
         #player defenition

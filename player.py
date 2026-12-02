@@ -10,10 +10,10 @@ class Player:
         self.future_y = self.y
 
         self.gravity = 1000
-        self.jump_strength = 450
+        self.jump_strength = 300
         self.max_jump_hold_time = 150
         self.velocity_y = 0
-        self.on_ground = True
+        self.on_ground = False
 
     def update(self, dt, direction):
         if direction.length_squared() > 0:
@@ -30,14 +30,13 @@ class Player:
         if not self.on_ground:
             print("Jump requested but player is not on the ground.")
             return
-
+        print(dt)
         held_ms = max(0, jump_released_time - jump_pressed_time)
         hold_ratio = min(1.0, held_ms / self.max_jump_hold_time)
         jump_scale = 0.55 + 0.45 * hold_ratio
         self.velocity_y = -self.jump_strength * jump_scale
         self.future_y = self.y + self.velocity_y * dt
         self.on_ground = False
-
 
 #dash
 #cancel jump movement when atacking downwards
