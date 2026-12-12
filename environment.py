@@ -22,6 +22,8 @@ class Environment:
         self.key_D = pygame.K_d
         self.key_A = pygame.K_a
         self.key_S = pygame.K_s
+        self.shift = pygame.K_LSHIFT
+        self.ctrl = pygame.K_LCTRL
         self.key_space = pygame.K_SPACE
         self.key_F11 = pygame.K_F11
         self.key_ESCAPE = pygame.K_ESCAPE
