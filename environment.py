@@ -34,6 +34,7 @@ class Environment:
         self.mousescroll_down = pygame.BUTTON_WHEELDOWN
 
         #display defenition
+        self.fps = 60
         self.is_fullscreen = True
         self.display_info = pygame.display.Info()
         self.fullscreen_w = self.display_info.current_w
@@ -99,8 +100,8 @@ class Environment:
     def key_get_pressed(self):
         return pygame.key.get_pressed()
     
-    def tick(self, fps):
-        return min(self.clock.tick(fps) / 1000, 0.05)
+    def delta_time(self):
+        return min(self.clock.tick(self.fps) / 1000, 0.05)
 
     def get_ticks(self):
         return pygame.time.get_ticks()

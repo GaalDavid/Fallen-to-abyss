@@ -18,10 +18,11 @@ class Events:
                 return False # we need to terminate, return no more processing!
 
             self.input_handler.handle_event(event)
-            self.direction = self.input_handler.get_direction()
 
         #back to handle
-        self.player.update()
+        dt = self.env.delta_time()
+        self.input_handler.key_got_pressed(dt)
+        self.player.update(dt)
         self.collision.resolve_movement()
         self.drawing.draw()
         return True # we can continues

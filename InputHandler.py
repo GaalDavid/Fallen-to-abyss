@@ -29,21 +29,6 @@ class InputHandler:
     def handle_keyboard(self, event):
         if event.key == self.env.key_F11:
             self.env.toggle_screen()
-        if event.key in self.jump_keys:
-            self.jump_pressed = self.env.get_ticks()
-        if event.key == self.env.shift:
-            direction = self.get_direction()
-            self.player.sprint(direction, self.env.tick(60))
-        if event.key == self.env.ctrl:
-            direction = self.get_direction()
-            self.player.sneak(direction, self.env.tick(60))
-        else:
-            direction = self.get_direction()
-            self.player.walk(direction, self.env.tick(60))
-
-
-        
-
 
 
     def handle_key_release(self, event):
@@ -60,3 +45,21 @@ class InputHandler:
             keys[self.env.key_up] or keys[self.env.key_W]
         )
         return self.env.Vector2(direction_x, direction_y)
+
+    def key_got_pressed(self, dt):
+        keys = self.env.key_get_pressed()
+        if keys[self.env.key_space] or keys[self.env.key_up] or keys[self.env.key_W]:
+            direction = self.get_direction()
+        
+        if keys[self.env.key_left] or keys[self.env.key_A]:
+            direction = self.get_direction()
+            self.player.walk(direction, dt)
+        if keys[self.env.key_right] or keys[self.env.key_D]:
+            direction = self.get_direction()
+            self.player.walk(direction, dt)
+        if keys[self.env.key_down] or keys[self.env.key_S]:
+            direction = self.get_direction()
+            self.player.walk(direction, dt)
+        
+        if keys[self.env.shift]:
+            pass
