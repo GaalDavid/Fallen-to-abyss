@@ -5,12 +5,14 @@ class Player:
         self.y = spawn_y
         self.width = 11
         self.height = 21
-        self.future_x = self.x 
+        self.future_x = self.x
         self.future_y = self.y
+        self.last_direction_x = 1
+        self.last_direction_y = 0
 
-        self.walk_velocity = (8 * self.block_size) #5block/second
-        self.sprint_velocity_time = 0.5 #0.5 seconds to reach max sprint speed
-        self.sprint_max_speed = (16 * self.block_size) #16block/second
+        self.walk_velocity = (8 * self.block_size)  
+        self.sprint_velocity_time = 0.5
+        self.sprint_max_speed = (16 * self.block_size)
         self.horizontal_speed = 0
         self.iswalking = True
 
@@ -20,7 +22,10 @@ class Player:
         self.jump_strength = 100
         self.max_jump_hold_time = 150
         self.gforce = 0
-        self.on_ground = True
+        self.on_ground = False
+
+        self.dash_velocity = (20 * self.block_size)
+        self.dash_cooldown = 1.0
 
     def update(self, dt):
         if self.on_ground == False:
@@ -39,27 +44,24 @@ class Player:
         if direction.length_squared() > 0:
             direction = direction.normalize()
             if self.on_ground:
-                if self.iswalking == True:
-                    self.future_x = self.x + direction.x * self.walk_velocity * dt
-                    print("we are walking")
-                elif self.iswalking == False:
-                    print("we gotta slow down")
-                    self.iswalking = True
+                self.future_x = self.x + direction.x * self.walk_velocity * dt
             elif self.on_ground == False:
-                pass
+                self.future_x = self.x + direction.x * self.walk_velocity * dt
 
     def sprint(self, direction, dt):
         if direction.length_squared() > 0:
             direction = direction.normalize()
             if self.on_ground:
-                if self.iswalking == True:
-                    self.iswalking = False
-                elif self.iswalking == False:
-                    self.future_x = self.x + direction.x * self.sprint_max_speed * dt
+                self.future_x = self.x + direction.x * self.sprint_max_speed * dt
         
     def dash(self, direction, dt):
         if direction.length_squared() > 0:
             direction = direction.normalize()
+            if self.on_ground:
+                self.future_x = self.x + self.dash_velocity * dt
 
-    def jump(self, jump_pressed):
-        pass
+    def jump(self,direction, dt):
+        if self.on_ground == True:
+            self.gforce = -self.jump_strength
+            self.future_y += self.gforce * dt
+            self.jump_count -= 1

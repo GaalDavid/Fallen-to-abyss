@@ -50,6 +50,7 @@ class InputHandler:
         keys = self.env.key_get_pressed()
         if keys[self.env.key_space] or keys[self.env.key_up] or keys[self.env.key_W]:
             direction = self.get_direction()
+            self.player.jump(direction, dt)
         
         if keys[self.env.key_left] or keys[self.env.key_A]:
             direction = self.get_direction()

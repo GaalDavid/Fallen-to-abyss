@@ -1,4 +1,3 @@
-
 #
 
 
@@ -52,15 +51,22 @@ class Collision:
 
         self.player.on_ground = False
         if self.collision_detected(next_x, next_y):
+            
+            #if we are moving down
             if next_y > self.player.y:
                 self.player.on_ground = True
-                self.player.velocity_y = 0
+                self.player.gforce = 0
+            
+            #if we are moving up
             elif next_y < self.player.y:
-                self.player.velocity_y = max(self.player.velocity_y, 0)
+                next_y = max(next_y, 0)
+            
             next_y = self.player.y
+        
+        #check if we are on the ground, if we are not on the ground and we are moving down, we need to check if we are colliding with the ground
         elif next_y >= self.player.y and self.collision_detected(next_x, next_y + 1):
             self.player.on_ground = True
-            self.player.velocity_y = 0
+            self.player.gforce = 0
 
         self.player.x = next_x
         self.player.y = next_y
