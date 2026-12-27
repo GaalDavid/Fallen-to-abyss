@@ -48,7 +48,7 @@ class Collision:
         if self.collision_detected(next_x, self.player.y):
             next_x = self.player.x
 
-            self.player.on_ground = False
+        self.player.on_ground = False
 
         # Check for vertical collisions
         if self.collision_detected(next_x, next_y):
